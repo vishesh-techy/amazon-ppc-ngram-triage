@@ -14,7 +14,8 @@ st.set_page_config(page_title="PPC n-gram triage", page_icon="🔎", layout="wid
 st.title("Amazon PPC n-gram triage")
 st.caption(
     "Splits every search term into word patterns, adds up their performance and gives each one a next step. "
-    "Runs on a **fake** report for two fictional brands; upload your own search-term CSV to try it."
+    "**Simulation:** this runs on a fake report for two fictional brands. The real version runs inside "
+    "Ridhi Block Print's internal ERP on company data, which stays private. Upload your own search-term CSV to try it."
 )
 
 with st.sidebar:
