@@ -4,12 +4,12 @@
 
 A case study from my work as an IT Trainee at a home-textile company that sells on Amazon. Company and brand names are left out on purpose.
 
-> **What's real and what's simulated**
-> - **Real:** the triage I designed, running inside the company's internal ERP on live ad data, and the results below. The screenshots are real, shared with the company's permission, with sensitive details blurred.
+> **What's from work and what's simulated**
+> - **From work:** the triage I designed inside the company's internal ERP, and the results below. Names and sensitive details in the screenshots are blurred.
 > - **Simulated:** the code and data in this repo. The production code and data belong to the company, and I don't publish them because protecting the company's data matters more than a portfolio. So I rebuilt the same logic from scratch on a fake report for two fictional brands, to show how it works without exposing anything confidential.
 
 ![The n-gram triage screen in the company's internal ERP](amazon-ppc-ngram-triage/docs/images/ngram-triage.png)
-<sub>The triage screen in our internal ERP. Real data, shared with the company's permission. ERP and brand names blurred.</sub>
+<sub>The triage screen in our internal ERP. Names and sensitive details blurred.</sub>
 
 ---
 
