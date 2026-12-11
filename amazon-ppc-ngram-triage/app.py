@@ -15,7 +15,7 @@ st.title("Amazon PPC n-gram triage")
 st.caption(
     "Splits every search term into word patterns, adds up their performance and gives each one a next step. "
     "**Simulation:** this runs on a fake report for two fictional brands. The real version runs inside "
-    "Ridhi Block Print's internal ERP on company data, which stays private. Upload your own search-term CSV to try it."
+    "the company's internal ERP on company data, which stays private. Upload your own search-term CSV to try it."
 )
 
 with st.sidebar:
