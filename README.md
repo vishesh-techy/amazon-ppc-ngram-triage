@@ -2,20 +2,20 @@
 
 **Finding the ad spend that hides in single words, and turning it into one clear next step.**
 
-A case study from my work as an IT Trainee at Ridhi Block Print, a Jaipur home-textile brand that sells on Amazon.
+A case study from my work as an IT Trainee at a home-textile company that sells on Amazon. Company and brand names are left out on purpose.
 
 > **What's real and what's simulated**
-> - **Real:** the triage I designed, running inside Sellora (the company's internal ERP) on live ad data, and the results below. The screenshots are real, shared with the company's permission, with sensitive details blurred.
-> - **Simulated:** the code and data in this repo. The production code and data belong to Ridhi Block Print, and I don't publish them because protecting the company's data matters more than a portfolio. So I rebuilt the same logic from scratch on a fake report for two fictional brands, to show how it works without exposing anything confidential.
+> - **Real:** the triage I designed, running inside the company's internal ERP on live ad data, and the results below. The screenshots are real, shared with the company's permission, with sensitive details blurred.
+> - **Simulated:** the code and data in this repo. The production code and data belong to the company, and I don't publish them because protecting the company's data matters more than a portfolio. So I rebuilt the same logic from scratch on a fake report for two fictional brands, to show how it works without exposing anything confidential.
 
-![The n-gram triage screen in Sellora, the company's internal ERP](amazon-ppc-ngram-triage/docs/images/sellora-ngram-triage.png)
-<sub>The triage screen in Sellora, our internal ERP. Real data, shared with the company's permission.</sub>
+![The n-gram triage screen in the company's internal ERP](amazon-ppc-ngram-triage/docs/images/ngram-triage.png)
+<sub>The triage screen in our internal ERP. Real data, shared with the company's permission. ERP and brand names blurred.</sub>
 
 ---
 
 ## The problem
 
-Ridhi runs Amazon Sponsored Products ads for two brands: **600+ campaigns, about $9,000 a day in ad spend and 19,000+ customer search terms.**
+The company runs Amazon Sponsored Products ads for two brands: **600+ campaigns, about $9,000 a day in ad spend and 19,000+ customer search terms.**
 
 Nobody can review 19,000 rows by hand, and the waste rarely sits in one row. It hides in a **word that repeats across many search terms and campaigns**:
 
@@ -53,23 +53,23 @@ chance of 0 orders = (1 − usual conversion rate) ^ clicks
 
 When that chance is small, the term is marked "unlikely to be chance" and flagged. Otherwise it waits for more clicks. (The demo flags anything under 5%.)
 
-**Every flag was checked before anything was negated.** I sent the flagged terms and their campaigns to the PPC team, and they checked each one in Amazon Ads. Here, "creative co-op" (flagged in Sellora at 0 orders in 171 clicks) showed $458.72 of spend for $375.47 in sales in the Rectangle Tablecloth campaign: a 0.82 ROAS, losing money either way.
+**Every flag was checked before anything was negated.** I sent the flagged terms and their campaigns to the PPC team, and they checked each one in Amazon Ads. Here, "creative co-op" (flagged in the ERP at 0 orders in 171 clicks) showed $458.72 of spend for $375.47 in sales in the Rectangle Tablecloth campaign: a 0.82 ROAS, losing money either way.
 
 ![Validating flagged terms with the PPC team](amazon-ppc-ngram-triage/docs/images/validation-chat.png)
-<sub>Our team chat. Names, faces and campaign IDs blurred.</sub>
+<sub>Our team chat. Names, faces, brand names and campaign IDs blurred.</sub>
 
 ## Result
 
 - On one 30-day window, the screen sorted **1,780 word patterns**. **221 were waste**, covering $8,870 of spend across 2,491 search terms. **144 were winners**, covering $116,857 in sales.
 - I flagged search terms that were **wasting about $100–200 a day**. After reviewing them with the Senior PPC Manager, **we added the first 15+ as negative keywords** in Amazon Ads.
 
-**In progress:** making the screen act directly from Sellora by adding negatives and changing bids through the Amazon Ads API, with a manager's sign-off before anything touches live spend.
+**In progress:** making the screen act directly from the ERP by adding negatives and changing bids through the Amazon Ads API, with a manager's sign-off before anything touches live spend.
 
 ---
 
 ## Try the demo
 
-**This demo is a simulation.** The company's code and data stay private, so this is a **clean-room rebuild of the same logic on a fake report** for two fictional brands. Words like "disposable", "wrinkle" and a competitor's name are planted as waste for the triage to find. None of the numbers in the demo come from Ridhi Block Print.
+**This demo is a simulation.** The company's code and data stay private, so this is a **clean-room rebuild of the same logic on a fake report** for two fictional brands. Words like "disposable", "wrinkle" and a competitor's name are planted as waste for the triage to find. None of the numbers in the demo come from the company.
 
 ![Demo app](amazon-ppc-ngram-triage/docs/images/demo.png)
 
