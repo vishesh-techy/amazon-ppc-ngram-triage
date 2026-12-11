@@ -2,7 +2,7 @@
 
 The full case study is in the [main README](../README.md).
 
-This folder is a **simulation**: a clean-room rebuild of the search-term triage I designed at Ridhi Block Print, running on a fake report for two fictional brands. The real version runs inside the company's internal ERP on company data, which stays private.
+This folder is a **simulation**: a clean-room rebuild of the search-term triage I designed at work, running on a fake report for two fictional brands. The real version runs inside the company's internal ERP on company data, which stays private.
 
 ```bash
 pip install -r requirements.txt
