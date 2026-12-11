@@ -53,7 +53,7 @@ chance of 0 orders = (1 − usual conversion rate) ^ clicks
 
 When that chance is small, the term is marked "unlikely to be chance" and flagged. Otherwise it waits for more clicks. (The demo flags anything under 5%.)
 
-**Every flag was checked before anything was negated.** I sent the flagged terms and their campaigns to the PPC team, and they checked each one in Amazon Ads. Here, "creative co-op" (flagged in the ERP at 0 orders in 171 clicks) showed $458.72 of spend for $375.47 in sales in the Rectangle Tablecloth campaign: a 0.82 ROAS, losing money either way.
+**Every flag was checked before anything was negated.** I sent the flagged terms and their campaigns to the PPC team, and they checked each one in Amazon Ads. Here, "creative co-op" (flagged in the ERP at 0 orders in 171 clicks) showed $458.72 of spend for $375.47 in sales in one campaign: a 0.82 ROAS, losing money either way.
 
 ![Validating flagged terms with the PPC team](amazon-ppc-ngram-triage/docs/images/validation-chat.png)
 <sub>Our team chat. Names, faces, brand names and campaign IDs blurred.</sub>
