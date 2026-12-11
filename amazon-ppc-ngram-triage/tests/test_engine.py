@@ -23,7 +23,7 @@ def test_ngrams_counts_each_pattern_once_per_term():
 
 
 def test_chance_of_zero_orders_matches_production_example():
-    # From the Sellora screen: 0 orders in 85 clicks at a 7.2% brand conversion rate -> about 0.2%
+    # From the production ERP screen: 0 orders in 85 clicks at a 7.2% brand conversion rate -> about 0.2%
     p = chance_of_zero_orders(85, 0.072)
     assert math.isclose(p, 0.0017, abs_tol=0.0002)
 
