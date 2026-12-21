@@ -1,6 +1,6 @@
 # Amazon PPC n-gram triage
 
-**Finding the ad spend that hides in single words, and turning it into one clear next step.**
+How I found ad spend hiding in single words across thousands of search terms, and turned each one into a clear next step.
 
 A case study from my work as an IT Trainee at a home-textile company that sells on Amazon. Company and brand names are left out on purpose.
 
@@ -99,9 +99,9 @@ tests/                    tests, including the 0.2% example above
 
 ## What I learned
 
-- **Domain first, code second.** The rules only worked because I had run campaigns myself and knew why a manager would keep a high-ACoS term during a launch.
-- **A dashboard nobody opens saves nothing.** The UAT sessions mattered as much as the logic.
-- **Show the reason, not just the verdict.** "0 orders in 85 clicks: only a 0.2% chance" convinced the team faster than a red label.
+- The rules only worked because I'd run campaigns myself first. Without that, I wouldn't have known why a manager keeps a high-ACoS term during a launch.
+- The UAT sessions mattered as much as the logic. If the team had stayed on their spreadsheets, the screen would have saved nothing.
+- Giving the reason worked better than giving a verdict. "0 orders in 85 clicks: only a 0.2% chance" convinced the team faster than a red label did.
 
 ---
 
