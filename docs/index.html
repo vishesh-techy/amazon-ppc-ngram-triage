@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>N-gram triage demo</title>
+<meta name="description" content="Live demo: splits Amazon search terms into word patterns and shows which words waste ad spend. Simulated data.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171c);--panel:light-dark(#f4f5f7,#20232a);--ink:light-dark(#16181d,#eef0f4);--soft:light-dark(#5b606b,#a4aab6);--line:light-dark(#dfe1e6,#343842);--edge:light-dark(#8d929d,#737986);--link:light-dark(#1c4fc4,#9dbcff);
+--waste:light-dark(#ffc2b8,#8c2f22);--win:light-dark(#bdeaa9,#2c6a25);--mix:light-dark(#ffe28a,#7a5a00);--need:light-dark(#dcdfe6,#454b57);--hold:light-dark(#cfdcff,#2f4a8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:1360px;margin:auto;padding:28px 20px 56px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;letter-spacing:-.025em;margin:0 0 8px}
+p{margin:0 0 10px;max-width:74ch}
+.soft{color:var(--soft)}.small{font-size:14px}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+button,input,select{font:inherit;color:inherit}
+mark{color:inherit;border-radius:3px;padding:1px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.k0,.k1{background:var(--waste)}.k2{background:var(--win)}.k3{background:var(--mix)}.k4{background:var(--need)}.k5{background:var(--hold)}
+/* Summary cards double as filters */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
+.card{display:flex;flex-direction:column;align-items:flex-start;text-align:start;padding:14px 16px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
+.card:hover{border-color:var(--ink)}
+.card[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.card b{display:block;font-size:36px;line-height:1.15;letter-spacing:-.02em;margin:8px 0 2px}
+.card small{display:block;font-size:14px;line-height:1.4;color:var(--soft)}
+/* Controls */
+.bar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;padding:16px;background:var(--panel);border-radius:10px}
+.bar label,.bar fieldset{font-size:14px;color:var(--soft);border:0;padding:0;margin:0}
+.bar select,.bar input[type=search],.bar input[type=number]{display:block;margin-top:4px;min-height:44px;padding:6px 10px;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:7px}
+.bar .grow{flex:1 1 180px}.bar .grow input{width:100%}
+.bar input[type=number]{width:96px}
+legend{padding:0;margin-bottom:4px}
+.seg{display:flex;border:1px solid var(--edge);border-radius:7px;background:var(--bg);overflow:hidden}
+.seg button{min-height:42px;padding:0 14px;border:0;background:none;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{min-height:44px;padding:8px 14px;border:1px solid var(--edge);border-radius:7px;background:var(--bg);cursor:pointer;color:var(--ink);font-size:16px;display:inline-flex;align-items:center}
+.file{position:relative}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}.file:focus-within{outline:3px solid var(--link);outline-offset:2px}
+#msg{margin:12px 0 0}#msg:empty{display:none}
+.bad{color:light-dark(#a3210f,#ffab9d)}
+/* Table */
+.scroll{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%}
+th{padding:0;border-bottom:2px solid var(--ink);text-align:start;vertical-align:bottom}
+th button{width:100%;min-height:44px;padding:8px;border:0;background:none;cursor:pointer;font-size:14px;font-weight:600;text-align:inherit;white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pat{min-width:160px}td.pat button{padding:0;border:0;background:none;cursor:pointer;text-align:start;font-size:18px;font-weight:600}
+td.pat button::before{content:"+";display:inline-block;width:18px;font-weight:400;color:var(--soft)}
+td.pat button[aria-expanded=true]::before{content:"\2212"}
+.pat small{display:block;margin-left:18px;font-size:13px;color:var(--soft)}
+.why{min-width:270px;font-size:14px;line-height:1.45}.why span{display:block;color:var(--soft)}.why b{font-weight:600}
+.more td{background:var(--panel);padding:14px 16px 18px}
+.more table{width:auto;min-width:min(620px,100%);margin-top:8px;font-size:15px}.more td td{padding:6px 14px 6px 0;background:none}.more th{padding:6px 14px 6px 0;font-size:13px;border-bottom:1px solid var(--edge)}.more th.n{text-align:end}
+.empty{padding:32px 0}
+footer{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+@media(max-width:860px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){main{padding-inline:16px}.card{padding:12px}.card b{font-size:28px}.scroll .pat{position:sticky;left:0;background:var(--bg);min-width:136px}td.pat button{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>N-gram triage</h1>
+  <p id="lead">Loading the sample report…</p>
+  <p class="soft small">An n-gram is a word, or a few words in a row, that repeats across Amazon search terms. <span id="source">Simulated data for two fictional brands.</span></p>
+
+  <div class="cards" id="cards" role="group" aria-label="Filter by result"></div>
+
+  <div class="bar">
+    <fieldset><legend>Pattern size</legend><div class="seg" id="size">
+      <button data-n="1" aria-pressed="true">1 word</button><button data-n="2" aria-pressed="false">2 words</button><button data-n="3" aria-pressed="false">3 words</button></div></fieldset>
+    <label>Brand<select id="brand"></select></label>
+    <label>Result<select id="cls"></select></label>
+    <label class="grow">Find a word<input id="find" type="search" placeholder="e.g. wrinkle"></label>
+    <label>Minimum clicks<input id="clicks" type="number" min="1" max="1000" value="10"></label>
+    <label>Target ACoS %<input id="target" type="number" min="1" max="200" value="30"></label>
+    <label>Break-even ACoS %<input id="even" type="number" min="1" max="200" value="45"></label>
+    <label>Call it waste when the chance of bad luck is under<select id="luck"><option value="0.01">1%</option><option value="0.05" selected>5%</option><option value="0.1">10%</option></select></label>
+    <span class="btn file">Try your own CSV<input id="file" type="file" accept=".csv,text/csv" aria-label="Try your own CSV"></span>
+    <button class="btn" id="reset" hidden>Back to the sample</button>
+  </div>
+  <p id="msg" role="status" class="small"></p>
+
+  <div class="scroll"><table id="table"><thead></thead><tbody></tbody></table></div>
+
+  <footer class="small soft">
+    <p>Your CSV stays in this browser and isn't uploaded anywhere. It needs these columns: brand, campaign, search_term, clicks, spend, orders, sales. In your own report no words are held back, because the page can't know which ones are your main keywords.</p>
+    <p>This is a rebuild on made-up data. The original runs on private company data at work. <a href="https://github.com/vishesh-techy/amazon-ppc-ngram-triage">Case study and code</a> by Vishesh Gyanchandani.</p>
+  </footer>
+</main>
+<script src="triage.js"></script>
+<script>
+{
+  const T = globalThis.Triage, $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const usd = (n, d = 2) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: d, maximumFractionDigits: d });
+  const num = (n) => Math.round(n).toLocaleString('en-US'), pct = (n) => `${(n * 100).toFixed(1)}%`;
+  const plural = (n, w) => `${num(n)} ${w}${n === 1 ? '' : 's'}`;
+  const CARDS = [
+    { id: 'waste', name: 'Waste', has: [0, 1], text: (t, c) => `${usd(t.spend, 0)} spent on ${plural(t.search_terms, 'search term')}. ${c[0]} never sold, ${c[1]} cost too much.` },
+    { id: 'win', name: 'Winners', has: [2], text: (t) => `${usd(t.sales, 0)} in ad sales from ${plural(t.search_terms, 'search term')}.` },
+    { id: 'mix', name: 'Mixed', has: [3], text: () => 'Between target and break-even, or too few orders.' },
+    { id: 'need', name: 'Needs data', has: [4], text: () => 'Not enough clicks to judge yet.' },
+  ];
+  const COLS = [
+    ['pattern', 'Pattern'], ['classification', 'Result and next step'], ['search_terms', 'Search terms', num], ['clicks', 'Clicks', num],
+    ['spend', 'Ad spend', usd], ['sales', 'Ad sales', usd], ['orders', 'Orders', num], ['acos', 'ACoS', (v) => (v === null ? 'No sales' : pct(v))], ['cvr', 'CVR', pct], ['campaigns', 'Campaigns', num], ['converting_terms', 'Terms that sold', num],
+  ];
+  let rows = [], own = false, all = [], open = new Set(), sort = null; // sort null keeps the triage's own order: waste first
+
+  const view = { n: 1, cls: '', brand: '', find: '' };
+  const key = (p) => `${p.brand}|${p.pattern}`;
+  const inClass = (p) => !view.cls || (CARDS.find((c) => c.id === view.cls)?.has ?? [Number(view.cls)]).includes(T.CLASSES.indexOf(p.classification));
+
+  function run() {
+    const value = (id, low, high) => { const n = Number($(id).value); return $(id).value !== '' && n >= low && n <= high ? n : null; };
+    const minClicks = value('clicks', 1, 1000), target = value('target', 1, 200), even = value('even', 1, 200);
+    if (minClicks === null || target === null || even === null || target > even) {
+      say(target !== null && even !== null && target > even ? 'The target ACoS must not be above break-even.' : 'Use 1 to 1,000 clicks and 1 to 200% for ACoS.', true);
+      return;
+    }
+    say('');
+    all = T.triage(rows, { n: view.n, minClicks, target: target / 100, breakEven: even / 100, conclusive: Number($('luck').value), ...(own ? { protectedWords: [] } : {}) });
+    draw();
+  }
+  function say(text, bad) { $('msg').textContent = text; $('msg').className = `small${bad ? ' bad' : ''}`; }
+
+  function draw() {
+    const mine = all.filter((p) => !view.brand || p.brand === view.brand);
+    const of = (list) => mine.filter((p) => list.includes(T.CLASSES.indexOf(p.classification)));
+    const waste = T.totals(of([0, 1])), never = of([0]);
+    const word = view.n === 1 ? 'word' : 'phrase';
+    $('lead').innerHTML = never.length
+      ? `Words like ${[...new Set(never.map((p) => p.pattern))].slice(0, 3).map((w) => `<mark class="k0">${esc(w)}</mark>`).join(' ')} took ${usd(T.totals(never).spend, 0)} of ad spend and never sold anything.`
+      : waste.patterns ? `${plural(waste.patterns, word)} ${waste.patterns === 1 ? 'costs' : 'cost'} more than the margin allows.` : `No wasted ${word}s with these rules.`;
+    $('cards').innerHTML = CARDS.map((c) => { const t = T.totals(of(c.has)); return `<button class="card" data-card="${c.id}" aria-pressed="${view.cls === c.id}"><mark class="k${c.has[0]}">${c.name}</mark><b>${num(t.patterns)}</b><small>${c.text(t, c.has.map((i) => of([i]).length))}</small></button>`; }).join('');
+    $('cls').innerHTML = `<option value="">All results</option><option value="waste">All waste</option>${T.CLASSES.map((c, i) => `<option value="${[null, null, 'win', 'mix', 'need'][i] ?? i}">${c}</option>`).join('')}`;
+    $('cls').value = view.cls;
+
+    const words = view.find.trim().toLowerCase();
+    let list = mine.filter((p) => inClass(p) && (!words || p.pattern.includes(words)));
+    if (sort) {
+      const [field, way] = sort;
+      list = [...list].sort((a, b) => { const x = a[field], y = b[field]; if (x === null || y === null) return (x === null) - (y === null); return way * (typeof x === 'string' ? x.localeCompare(y) : x - y); });
+    }
+    $('table').tHead.innerHTML = `<tr>${COLS.map(([f, name, fmt]) => { const on = sort?.[0] === f; return `<th class="${fmt ? 'n' : f === 'pattern' ? 'pat' : ''}"${on ? ` aria-sort="${sort[1] > 0 ? 'ascending' : 'descending'}"` : ''}><button data-sort="${f}">${name}${on ? (sort[1] > 0 ? ' ▲' : ' ▼') : ''}</button></th>`; }).join('')}</tr>`;
+    $('table').tBodies[0].innerHTML = list.map((p) => {
+      const k = T.CLASSES.indexOf(p.classification), on = open.has(key(p));
+      return `<tr><td class="pat"><button data-open="${esc(key(p))}" aria-expanded="${on}"><mark class="k${k}">${esc(p.pattern)}</mark></button><small>${esc(p.brand)}</small></td><td class="why"><b>${p.classification.replace(' · ', ', ')}.</b> ${esc(p.next_step)}<span>${esc(p.reason)}</span></td>${COLS.slice(2).map(([f, , fmt]) => `<td class="n">${fmt(p[f])}</td>`).join('')}</tr>${on ? detail(p, k) : ''}`;
+    }).join('') || `<tr><td colspan="${COLS.length}" class="empty">No patterns match. Clear the search or choose another result.</td></tr>`;
+  }
+
+  function detail(p, k) {
+    const terms = [...p.terms].sort((a, b) => b.spend - a.spend), shown = terms.slice(0, 12);
+    const words = p.pattern.split(' ').map((w) => w.replace(/[^a-z0-9]/g, '\\$&')).join('[^a-z0-9]+');
+    const light = (t) => { const m = t.match(new RegExp(`(^|[^a-z0-9])(${words})(?![a-z0-9])`)); if (!m) return esc(t); const at = m.index + m[1].length; return `${esc(t.slice(0, at))}<mark class="k${k}">${esc(m[2])}</mark>${esc(t.slice(at + m[2].length))}`; };
+    return `<tr class="more"><td colspan="${COLS.length}">${shown.length < terms.length ? `The ${shown.length} search terms with the most spend, of ${terms.length}` : plural(terms.length, 'search term')}, in ${plural(p.campaigns, 'campaign')}
+      <table><thead><tr><th>Search term</th><th class="n">Clicks</th><th class="n">Ad spend</th><th class="n">Orders</th><th class="n">Ad sales</th></tr></thead><tbody>${shown.map((t) => `<tr><td>${light(t.term)}</td><td class="n">${num(t.clicks)}</td><td class="n">${usd(t.spend)}</td><td class="n">${num(t.orders)}</td><td class="n">${usd(t.sales)}</td></tr>`).join('')}</tbody></table></td></tr>`;
+  }
+
+  function load(text, mine) {
+    const report = T.readReport(text);
+    rows = report.rows; own = mine; open.clear(); Object.assign(view, { cls: '', brand: '', find: '' }); $('find').value = '';
+    const brands = [...new Set(rows.map((r) => r.brand))].sort();
+    $('brand').innerHTML = `<option value="">All brands</option>${brands.map((b) => `<option>${esc(b)}</option>`).join('')}`;
+    $('source').textContent = own ? 'Showing your own report.' : 'Simulated data for two fictional brands.';
+    $('reset').hidden = !own;
+    run();
+    if (report.unreadable) say(`${plural(report.unreadable, 'number')} in the CSV could not be read and ${report.unreadable === 1 ? 'was' : 'were'} counted as 0. Remove currency signs and commas from the numbers.`, true);
+  }
+  const sample = () => fetch('sample_search_terms.csv').then((r) => { if (!r.ok) throw new Error(); return r.text(); }).then((t) => load(t, false))
+    .catch(() => { $('lead').textContent = 'The sample report did not load. Refresh the page, or try your own CSV.'; });
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const d = b.dataset;
+    if (d.n) { view.n = Number(d.n); open.clear(); document.querySelectorAll('#size button').forEach((x) => x.setAttribute('aria-pressed', x === b)); run(); }
+    if (d.card) { view.cls = view.cls === d.card ? '' : d.card; draw(); document.querySelector(`[data-card=${d.card}]`).focus(); }
+    if (d.sort) { const text = ['pattern', 'classification'].includes(d.sort); sort = sort?.[0] === d.sort ? [d.sort, -sort[1]] : [d.sort, text ? 1 : -1]; draw(); document.querySelector(`[data-sort=${d.sort}]`).focus(); }
+    if (d.open) { open.has(d.open) ? open.delete(d.open) : open.add(d.open); draw(); document.querySelector(`[data-open="${CSS.escape(d.open)}"]`)?.focus(); }
+    if (b.id === 'reset') sample();
+  });
+  $('find').addEventListener('input', () => { view.find = $('find').value; draw(); });
+  $('brand').addEventListener('change', () => { view.brand = $('brand').value; draw(); });
+  $('cls').addEventListener('change', () => { view.cls = $('cls').value; draw(); });
+  for (const id of ['clicks', 'target', 'even', 'luck']) $(id).addEventListener('change', run);
+  $('file').addEventListener('change', async () => { const f = $('file').files[0]; $('file').value = ''; if (!f) return; try { load(await f.text(), true); } catch (error) { say(error.message, true); } });
+  sample();
+}
+</script>
+</body>
+</html>
