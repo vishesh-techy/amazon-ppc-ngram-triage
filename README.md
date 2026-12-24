@@ -8,7 +8,7 @@ It's from my work as an IT Trainee at a home-textile company that sells on Amazo
 > - **From work:** the triage I designed inside the company's internal ERP, and the results below. Names and sensitive details in the screenshots are blurred.
 > - **Simulated:** the code and data in this repo. The real code and data belong to the company so they stay there. I rebuilt the same logic from scratch on a fake report for two made-up brands, so you can still see how it works.
 
-![The n-gram triage screen in the company's internal ERP](amazon-ppc-ngram-triage/docs/images/ngram-triage.png)
+![The n-gram triage screen in the company's internal ERP](amazon-ppc-ngram-triage/docs/images/ngram-triage.svg)
 <sub>The triage screen in our internal ERP. Names and sensitive details blurred.</sub>
 
 ---
