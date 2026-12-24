@@ -11,6 +11,8 @@ It's from my work as an IT Trainee at a home-textile company that sells on Amazo
 ![The n-gram triage screen in the company's internal ERP](amazon-ppc-ngram-triage/docs/images/ngram-triage.svg)
 <sub>The triage screen in our internal ERP. Names and sensitive details blurred.</sub>
 
+**[Try the live demo](https://vishesh-techy.github.io/amazon-ppc-ngram-triage/)** (fake data, nothing to install)
+
 ---
 
 ## The problem
@@ -75,7 +77,9 @@ If that chance is tiny, the term gets marked "unlikely to be chance" and flagged
 
 ![Demo app](amazon-ppc-ngram-triage/docs/images/demo.png)
 
-The demo code is in the [`amazon-ppc-ngram-triage/`](amazon-ppc-ngram-triage) folder.
+**[Open it in your browser](https://vishesh-techy.github.io/amazon-ppc-ngram-triage/)**, or run the Python version yourself. The Python code is in the [`amazon-ppc-ngram-triage/`](amazon-ppc-ngram-triage) folder.
+
+The browser version (in `docs/`) is the same rules rewritten in JavaScript, with Claude's help. A test runs both on the sample report and fails if a single pattern comes out different.
 
 ```bash
 git clone https://github.com/vishesh-techy/amazon-ppc-ngram-triage.git
@@ -94,7 +98,7 @@ You can also upload your own search-term report (CSV with `brand, campaign, sear
 triage/engine.py          the triage: n-grams, classes, reasons, next steps
 data/generate_sample.py   builds the fake search-term report
 app.py                    Streamlit demo
-tests/                    tests, including the 0.2% example above
+tests/                    tests, including the 0.2% example above and the browser check
 ```
 
 **Built with:** Python · pandas · Streamlit · pytest
