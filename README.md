@@ -19,7 +19,7 @@ It's from my work as an IT Trainee at a home-textile company that sells on Amazo
 
 The company runs Amazon Sponsored Products ads for two brands: **600+ campaigns and 19,000+ customer search terms.**
 
-Nobody is reading 19,000 rows by hand. And the waste is almost never in one row anyway, it hides in a **word that keeps repeating across search terms and campaigns**:
+Nobody is going to read 19,000 rows by hand. And the waste is almost never in one row anyway, it hides in a **word that keeps repeating across search terms and campaigns**:
 
 - "wrinkle" appeared in 67 search terms across 9 campaigns. 85 clicks, about $100 spent, nothing sold.
 - People also typed another brand's name. In one campaign that term made back only **82 cents for every dollar spent** (ROAS 0.82).
@@ -79,7 +79,7 @@ If that chance is tiny, the term gets marked "unlikely to be chance" and flagged
 
 **[Open it in your browser](https://vishesh-techy.github.io/amazon-ppc-ngram-triage/)**, or run the Python version yourself. The Python code is in the [`amazon-ppc-ngram-triage/`](amazon-ppc-ngram-triage) folder.
 
-The browser version (in `docs/`) is the same rules rewritten in JavaScript, with Claude's help. A test runs both on the sample report and fails if a single pattern comes out different.
+The browser version (in `docs/`) is the same rules rewritten in JavaScript, with some AI help. A test runs both on the sample report and fails if a single pattern comes out different.
 
 ```bash
 git clone https://github.com/vishesh-techy/amazon-ppc-ngram-triage.git
@@ -105,7 +105,7 @@ tests/                    tests, including the 0.2% example above and the browse
 
 ## What I learned
 
-- The rules only worked because I'd run campaigns myself first. Otherwise I'd have no idea why a manager keeps a high-ACoS term during a launch.
+- The rules only worked because I'd run campaigns myself first, otherwise I'd have no idea why a manager keeps a high-ACoS term during a launch.
 - The UAT sessions mattered as much as the logic. If the team had stayed on their spreadsheets this whole thing would've saved nothing.
 - People want the reason, not a verdict. "0 orders in 85 clicks: only a 0.2% chance" convinced the team faster than a red label did.
 
